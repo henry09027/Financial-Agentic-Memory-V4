@@ -1,0 +1,10 @@
+# Steps 0-1 (build_universe.py, download_edgar.py, download_broker.py).
+requests>=2.31
+pandas>=2.0
+lxml>=4.9          # pandas.read_html for the Wikipedia universe
+yfinance==0.2.66   # pinned: verified-empty detection depends on this version's exception text
+# Step 2 (both generators and filter_benchmark.py): Parquet output. pipeline_common.py otherwise uses
+# only the Python 3.10+ standard library. Benchmark content is identical across pyarrow versions (check
+# items_sha256 in the .metadata.parquet files); pin an exact pyarrow version too if you need
+# byte-identical files.
+pyarrow>=14
